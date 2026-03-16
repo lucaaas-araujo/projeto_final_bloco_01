@@ -1,8 +1,14 @@
 import readlinesync = require("readline-sync");
+import { Produto } from "./src/model/Produto";
+import { Energetico } from "./src/model/Energetico";
 
 export function main() {
     
     let opcao: number;
+
+    const energetico: Energetico = new Energetico(1, "Monster", 10, "Mango loko", 473);
+    energetico.visualizar();
+
 
     while (true){
         console.log("*****************************************************");

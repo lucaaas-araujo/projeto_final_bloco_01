@@ -1,5 +1,6 @@
 import { Produto } from "../model/Produto";
 import { ProdutoRepository } from "../repository/ProdutoRepository";
+import { colors } from "../util/Colors";
 
 export class ProdutoController implements ProdutoRepository{
 
@@ -7,12 +8,12 @@ export class ProdutoController implements ProdutoRepository{
 
     cadastrarProduto(produto: Produto): void {
         this.listaProdutos.push(produto);
-        console.log("Produto cadastrado com sucesso!")
+        console.log(colors.fg.green, "Produto cadastrado com sucesso!", colors.reset)
     }
 
     listarProdutos(): void {
         if(this.listaProdutos.length == 0){
-            console.log("\nNenhum produto cadastrado!\n");
+            console.log(colors.fg.red, "\nNenhum produto cadastrado!\n", colors.reset);
             return;
         }
 
@@ -28,7 +29,7 @@ export class ProdutoController implements ProdutoRepository{
         if (busca != null){
             busca.visualizar();
         } else {
-            console.log("\nProduto não encontrado!");
+            console.log(colors.fg.red,"\nProduto não encontrado!", colors.reset);
         }
 
     }
@@ -42,7 +43,7 @@ export class ProdutoController implements ProdutoRepository{
             if (indice.id == produto.id) {
 
                 this.listaProdutos[cont] = produto;
-                console.log("\nProduto atualizado com sucesso!\n");
+                console.log(colors.fg.green, "\nProduto atualizado com sucesso!\n", colors.reset);
 
                 encontrado = true;
                 break;
@@ -51,7 +52,7 @@ export class ProdutoController implements ProdutoRepository{
         }
 
         if (!encontrado){
-            console.log("\nProduto não encontrado!\n");
+            console.log(colors.fg.red,"\nProduto não encontrado!\n", colors.reset);
         }
     }
 
@@ -63,7 +64,7 @@ export class ProdutoController implements ProdutoRepository{
         for (let produto of this.listaProdutos) {
             if (produto.id == id) {
                 this.listaProdutos.splice(cont, 1);
-                console.log("Produto removido com sucesso!");
+                console.log(colors.fg.green,"Produto removido com sucesso!", colors.reset);
                 encontrado = true;
                 break;
             }
@@ -71,7 +72,7 @@ export class ProdutoController implements ProdutoRepository{
         }
 
         if (!encontrado) {
-            console.log("ID do Produto informado não foi encontrado!");
+            console.log(colors.fg.red,"ID do Produto informado não foi encontrado!",colors.reset);
         }
 
     }
